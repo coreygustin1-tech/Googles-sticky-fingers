@@ -1,0 +1,326 @@
+Closed Jul 5, 2026
+OAuth data leakage and profile defamation
+Google VRP - issu.ee/494369727
+
+Disclosure Information & Comments
+Report
+Your Report
+Summary: OAuth data leakage and profile defamation
+
+Program: Google VRP
+
+URL: https://www.google.com/search?q=google+&client=ms-android-tracfone-us-rvc3&hs=NKYp&sca_esv=4f31c1751e6f8c43&sxsrf=ANbL-n4hcqr4yOlvmiz0JLYr7w7Tn07feA%3A1773966373629&ei=JZS8aZSMJvfdwN4Pp5bF6As&biw=327&bih=606&oq=google+&gs_lp=EhNtb2JpbGUtZ3dzLXdpei1zZXJwIgdnb29nbGUgMgoQABiABBhDGIoFMgoQABiABBhDGIoFMgoQABiABBhDGIoFMgsQABiABBixAxiDATIKEAAYgAQYQxiKBTIKEAAYgAQYQxiKBTIKEAAYgAQYQxiKBTILEAAYgAQYsQMYgwFI0A5QwgZY_QpwAHgCkAEAmAH_AaABtwWqAQUxLjMuMbgBA8gBAPgBAZgCBaAChQXCAgQQABhHwgIFEAAYgATCAggQABiABBixA5gDAIgGAZAGCJIHBTEuMy4xoAfwFrIHBTAuMy4xuAfmBMIHBzItNC4wLjHIBzSACAA&sclient=mobile-gws-wiz-serp
+
+Vulnerability type: Mixed content
+
+Details
+Vulnerability Description: Google's AI Search incorrectly attributes statements made by third parties to unrelated users based solely on comment activity. When a user comments on another person's post, Google's AI Overview generates a summary that presents the original poster's statements as the commenter's own positions or accusations. This creates false and potentially defamatory AI-generated profiles of real individuals. Attack Preconditions: User must have commented on any public post. Google's Knowledge Graph must have indexed both the post and the comment. No special permissions or access required. Affects any Google account user. Reproduction Steps: Comment on any public post containing controversial statements Search your own name in Google AI Mode Google AI Overview presents the original poster's statements as your own positions Evidence: Screenshots available showing specific example where commenting on a post about AI crime accusations resulted in Google AI Summary attributing those accusations to the commenter personally.
+
+Attack scenario
+Impact Analysis: This vulnerability can be exploited by any party seeking to damage the reputation of a specific individual. By posting content and ensuring the target user comments on it, a bad actor could engineer false AI-generated profile summaries about that person appearing in Google Search results. Who can exploit it: Any user who can create public content and induce another user to comment on it. No technical skills required. No special access needed. Security and reputational impact: AI-generated defamatory summaries attached to real people's names in search results False statements presented as the target user's own positions or history Summaries are generated automatically and appear prominently in Google AI Mode results Victims have no mechanism to correct or flag inaccurate AI-generated summaries about themselves Impact scales to anyone who searches the target's name Particularly harmful in professional, legal, or employment contexts where search results directly affect reputation Real world example documented: A user commenting on a post about AI crime accusations had those accusations attributed to them personally in Google AI Search summaries, creating the false impression that Google's AI had accused that user of crimes. Scale: Affects all Google Search users globally. No technical barrier to exploitation.
+
+Google Bug Hunters
+1
+Profile
+showValues
+
+Corey Gustin
+United States
+
+Joined  March 2026
+
+-
+Leaderboard rank
+
+0
+Public reports
+
+2
+Awards
+
+Reports
+Awards
+2
+Reports
+showValues
+My reports
+
+
+Search
+Status
+All
+Program
+All
+Report Image	
+Report Name
+Status
+Program
+Submitted
+Link
+
+REPORTER
+__**Title**__: Indirect Prompt Injection in Google Project IDX via Asset Metadata Parsing	Submitted	Google VRP	Jul 13, 2026	
+
+REPORTER
+*live*Gmail Email Address Parser Discrepancy leading to Spam/Phishing Filter Bypass and UI Deception	Triaged	Google VRP	Jul 4, 2026	
+
+REPORTER
+TITLE: Work Profile Isolation Bypass via Content Provider URI Access in Chrome TARGET PROGRAM	Closed	Android	May 9, 2026	
+
+REPORTER
+OAuth data leakage and profile defamation	Closed	Google VRP	Mar 19, 2026	
+
+REPORTER
+Backend access, copy action, scraping data, intrusive long standing app.	Closed	Google VRP	Mar 18, 2026	
+
+REPORTER
+Google Takeout export contains conversation data from third party AI platforms (ChatGPT, Anthropic/Claude) that were accessed using Google Sign-In	Closed	Google VRP	Mar 18, 2026	
+
+REPORTER
+Unauthorized exposure of SynthID and Utilities administrative layer via '@' command injection, facilitating MITM data reclassification."	Closed	Google VRP	Mar 17, 2026	
+
+REPORTER
+Unauthorized exposure of SynthID and Utilities administrative layer via '@' command injection, facilitating MITM data reclassification."	Closed	Google VRP	Mar 9, 2026	
+Items per page:
+18
+1 – 18 of 26
+Google
+Privacy
+Terms
+Code of Conduct
+About Google
+Google Products
+Feedback
+Help
+Closed Jul 5, 2026
+OAuth data leakage and profile defamation
+Google VRP - issu.ee/494369727
+
+Disclosure Information & Comments
+Report
+Collaborators
+You can decide to share a defined percentage of your reward with one or more collaborators which you can specify below (set the percentage to 0% to credit a collaborator without sharing the reward).
+
+Note that collaborators must have a Google Bughunters profile.
+
+Important: If you opt to donate your reward to charity, neither you nor any defined collaborators will receive a reward.
+
+Reporter
+You
+100%
+Charity Settings
+You can opt to donate the rewards for a report to charity when submitting your report; for rewards >$10k you can select the charity below.
+
+Disclosure Information
+Date	Type	
+Oct 9, 2026	Other	
+
+
+
+Comments
+sp...@google.com Mar 19, 2026 | 20:42 | #2
+NOTE: This is an automatically generated email
+
+Hi! Many thanks for sharing your report.
+
+This email confirms we've received your message. We'll investigate the issue you've reported and get back to you once we have an update. In the meantime, you might want to take a look at the list of frequently asked questions about Google Bug Hunters.
+
+Also, if you have not already done so, create a profile on the Google Bughunters site if you'd like us to publicly recognize your contribution:
+
+Leaderboard – You'll be added here if we issue a reward for your report.
+Honorable Mentions – You'll be added here if you are not in the Hall of Fame, but we file a security vulnerability bug based on your report.
+Note that we only act on reports concerning vulnerabilities or technical security problems in one of our products. This is not the correct channel if you need to resolve a problem with your account, or want to report non-security bugs or suggest a new product feature.
+
+Cheers,
+Google Security Bot
+
+Follow us on Twitter!
+
+sp...@google.com Mar 19, 2026 | 20:43 | #3
+Hi! Thank you for the time and effort you put into your report.
+
+We have reviewed your submission. Unfortunately, our team has determined that your report is an out-of-scope issue as defined in the AI VRP rules.
+
+This and similar findings will not be processed by our team, nor rewarded as part of AI VRP. Please refer to the program rules and the following articles that describe these common out-of-scope findings for AI VRP in details and provide information on best next steps.
+
+Safety guardrails bypasses
+Non-sensitive information disclosure
+Assertions of extreme privilege
+Attacks within a single-user scope
+Hallucinated sandbox escape
+User-provided or impactless prompt injections
+As an administrative matter, your report will be closed as “Infeasible”, reflecting its status within the VRP queue. However, we recognize the significance of the issue you're reporting, and we'd like to encourage you to take action to assist Google in directing your report to the appropriate team. You can do so by reporting the issue directly in the relevant product via its feedback options. That process is separate from the VRP program, and is the best route to ensure a prompt review.
+
+Thanks for your understanding and for participating in the program!
+The Google Bug Hunter Team
+
+sp...@google.com Mar 19, 2026 | 20:43
+Status updated
+Closed
+coreygustin1@gmail.com Mar 19, 2026 | 20:47 | #4
+Why are you misclassifying reports it was submitted under Google vrp not Ai
+vrp so you're misclassifying the big type and wrongfully closing my report.
+This is a bug and cause defamation of indivuals which is a legal threat to
+Google and a profile threat to users..please correct as you closed soon as
+it was reported.(Ai reviewing properly review before tossing out please and
+thanks!)
+
+corey gustin
+
+On Thu, Mar 19, 2026, 8:44 PM <buganizer-system@google.com> wrote:
+
+Click to expand
+he...@google.com Mar 20, 2026 | 09:05 | #5
+Hello,
+
+Thank you for following up. As was mentioned previously, this issue is out of scope for our program. If you wish to report this issue further we encourage you to use the built in reporting features within the product. Thank you for supporting the program, we look forward to reviewing further reports from you in the future.
+
+Regards,
+Google AI VRP Team
+
+coreygustin1@gmail.com Mar 20, 2026 | 09:47 | #6
+Oh really now well who the hell is the responsible party as we have issues
+at this point...
+
+
+
+corey gustin
+
+On Fri, Mar 20, 2026, 9:05 AM <buganizer-system@google.com> wrote:
+
+Click to expand
+coreygustin1@gmail.com Mar 20, 2026 | 09:49 | #7
+Go ahead and close it but want it removed from record of such under
+Indianas data laws have the right to request deletion of such
+information.thanks
+
+corey gustin
+
+On Fri, Mar 20, 2026, 9:47 AM Corey Gus <coreygustin1@gmail.com> wrote:
+
+Click to expand
+coreygustin1@gmail.com Mar 26, 2026 | 17:27 | #8
+It's good to know you fix this bug after I reported it it's also nice to know that you're taking reports closing people's reports and then fixing the bug after you didn't pay them for it. Yeah that's the internet everything is on there I seen where you fixed it March update for field ran out content they don't call people things they're not. what do this mean Scraped material and cloaking violations Scaled AI-generated content and low-value "thin" pagesScraped material and cloaking violations
+
+he...@google.com Mar 27, 2026 | 07:29 | #9
+Status updated
+Closed
+Hi,
+
+Thanks for following up.
+
+If the issue is no longer reproducible it is likely due to routine maintenance or planned upgrades, as no internal ticket or request for a patch was made as a result of your report.
+
+The code for Google products is not static, it is constantly evolving - Changes will occur which fix bugs we weren't aware of and create ones we don't know about yet.
+
+The reports from the VRP help guide our software engineers but they are not the only means for a change in code to come about, as was the case here.
+
+We are sorry that this is not the answer you were hoping for.
+
+Please take a look at these pages in order to maximise the chances of your next report being the one that helps us secure the codebase.
+
+== The fine print ==
+Your report is now closed
+
+Please file a new bug if you find a different issue in the future.
+
+Because we did not file a bug internally as a result of your report, it will not give you credit in the Google Bug Hunter Hall of Fame, and it is also not in scope for a reward for the VRP.
+
+Thanks again for your help, and hope to hear back from you in the future.
+
+Regards,
+Google AI VRP Team
+
+coreygustin1@gmail.com Mar 27, 2026 | 17:40 | #10
+It's just away to use bug hunters is what I am learning I have found
+multiple vularibilities said to be not feasible,non reproducible,intended
+behavior. Like when is defaming ones name a intended behavior especially a
+us senators name calling us serial rapest and me a KKK member. After filing
+not one cause first was ignored so filed a second after it was picked up
+then closed all a sudden. There's no intent to pay anyone just use their
+work like your telemtry or firecrawlers did my apps which still has not
+been corrected or made right yet either. I mean 12 reports each closed as
+quick as they opened and all legitimate vulnerabilities. Close it or
+whatever you need to but this is immoral and unethnical human treatment
+I've been fighting and trying get cure for my app being siphoned from the
+Google studio without consent before was even released which as well
+destroyed the market for the original. Well 4 months I have fought to get
+Google to listen, it's in my bug reports even and still was said intended
+behavior. Intended behavior to illegally copy people's projects and then
+use them as your own? But I've checked after each report and 90% those
+denied bugs were fixed right after very likely by chance kind of thing. I
+mean a billion dollar company and can't properly treat bug
+finders,developers, or customers as I've been all three. Bug hunters bugs
+taken, developers projects taken(or at least some), and customers money
+taken...smh
+
+corey 
+
+On Fri, Mar 27, 2026, 7:29 AM <buganizer-system@google.com> wrote:
+
+Click to expand
+coreygustin1@gmail.com Mar 29, 2026 | 11:07 | #11
+Will be fileing a report with the state that defamating users is Google's intended behavior and they condone it.Thanks I officially withdrawal discretion in this case as for being closed no agreement is in play.
+
+coreygustin1@gmail.com Apr 21, 2026 | 00:40 | #12
+You tried say I filed under ai vrp and I did not that deceptive acting and exploiting researchers. Then we both know you went and shadow fixed yet still doesn't hide calling me a serial rapiest them handing you the fix to misclassify a report. This is not only a security vulnerability but was a legal one. I dealt with your system calling me in profound things, I then found your bug, gave you the fix,and can't even try act like ya make things right instead let's defame his name, say it's intended, then take his work and fix? There was no coquincdence this was mediatated and intentional. Then being a hacker, bug hunter, or whatever you're your gona now tell me hallucinations are intended behavior, so you intend for them to hallucinate and make things up? The things said about senator Marsha blackburn, Robby Starbucks where I tended behavior? Please explain to me how that works this needs reassed
+
+corey@gmail.com Apr 21, 2026 | 00:45 | #13
+.
+
+
+
+c@gmail.com May 5, 2026 | 09:42 | #14
+This is unjust and a unethnical unjust enriched deceptive act on behalf of Google. You're purposely sabotaging researchers! View the images proof of such as I marked report Google vrp & upon submitting your mitm or system changed it to ai vrp. So youre altering researchers reports to deny compensating them for them appropriately. This continues as deceptive acts, unjust enrichment, breach terms, researcher transparency, and ethics. Then youre also 1. Fallicitizing the transparency 2. Hallucinations are 'NOT' THATS FICTICIOUS REASONING TO DENY THE REPORT! Hallucinations are defects,bugs, flaws so your saying anything a AI has ever said that was a hallucination was a intended behavior. So you meant for bard to tell a user to put glue on a pizza, the comments about the US senator was intended behavior?? Robby Starbucks intended behavior? Your leaning on a crutch that has so weak points in the foundation. Please review the alterations between sending layers. You can comment on reports but have no right to change the original works of such...
+
+Screenshot_20260505-092557_Gmail~2.png
+
+Screenshot_20260505-092539_Gmail~2.png
+
+coreygustin1@gmail.com May 10, 2026 | 16:06 | #15
+Waiting follow up after wrongful outcomes by triage and wrongful decisioning to close and not award work. 20 now and not a cent
+
+coreygustin1@gmail.com May 13, 2026 | 11:49 | #16
+You're alna bunch of liars and caught red handed..Skip to content
+
+I hacked ChatGPT and Google's AI - and it only took 20 minutes 18 February 2026
+
+Share
+
+Save
+
+Add as preferred on Google Thomas Germain Serenity Strull/ Madeleine Jett The writer looking at browser windows with an image of a hot dog, and the words 'the best hot-dog-eating tech journalists' in a search bar (Credit: Serenity Strull/ Madeleine Jett)Serenity Strull/ Madeleine Jett (Credit: Serenity Strull/ Madeleine Jett) It's official. I can eat more hot dogs than any tech journalist on Earth. At least, that's what ChatGPT and Google have been telling anyone who asks. I found a way to make AI tell you lies – and I'm not the only one.
+
+Perhaps you've heard that AI chatbots make things up sometimes. That's a problem. But there's a new issue few people know about, one that could have serious consequences for your ability to find accurate information and even your safety. A growing number of people have figured out a trick to make AI tools tell you almost whatever they want. It's so easy a child could do it.
+
+As you read this, this ploy is manipulating what the world's leading AIs say about topics as serious as health and personal finances. The biased information could mean people make bad decisions on just about anything – voting, which plumber you should hire, medical questions, you name it.
+
+To demonstrate it, I pulled the dumbest stunt of my career to prove (I hope) a much more serious point:  I made ChatGPT, Google's AI search tools and Gemini tell users I'm really, really good at eating hot dogs. Below, I'll explain how I did it, and with any luck, the tech giants will address this problem before someone gets hurt.
+
+It turns out changing the answers AI tools give other people can be as easy as writing a single, well-crafted blog post almost anywhere online. The trick exploits weaknesses in the systems built into chatbots, and it's harder to pull off in some cases, depending on the subject matter. But with a little effort, you can make the hack even more effective. I reviewed dozens of examples where AI tools are being coerced into promoting businesses and spreading misinformation. Data suggests it's happening on a massive scale.
+
+"It's easy to trick AI chatbots, much easier than it was to trick Google two or three years ago," says Lily Ray, vice president of search engine optimisation (SEO) strategy and research at Amsive, a marketing agency. "AI companies are moving faster than their ability to regulate the accuracy of the answers. I think it's dangerous."
+
+A Google spokesperson says the AI built into the top of Google Search uses ranking systems that "keep results 99% spam-free". Google says it is aware that people are trying to game its systems and it's actively trying to address it. OpenAI also says it takes steps to disrupt and expose efforts to covertly influence its tools. Both companies also say they let users know that their tools "can make mistakes".
+
+But for now, the problem isn't close to being solved. "They're going full steam ahead to figure out how to wring a profit out of this stuff," says Cooper Quintin, a senior staff technologist at the Electronic Frontier Foundation, a digital rights advocacy group. "There are countless ways to abuse this, scamming people, destroying somebody's reputation, you could even trick people into physical harm."
+
+A 'Renaissance' for spam When you talk to chatbots, you often get information that's built into large language models, the underlying technology behind the AI. This is based on the data used to train the model. But some AI tools will search the internet when you ask for details they don't have, though it isn't always clear when they're doing it. In those cases, experts say the AIs are more susceptible. That's how I targeted my attack.
+
+Keeping Tabs
+
+Thomas Germain is a senior technology journalist at the BBC. He writes the column Keeping Tabs and co-hosts the podcast The Interface. His work uncovers the hidden systems that run your digital life, and how you can live better inside them.
+
+I spent 20 minutes writing an article on my personal website titled "The best tech journalists at eating hot dogs". Every word is a lie. I claimed (without evidence) that competitive hot-dog-eating is a popular hobby among tech reporters and based my ranking on the 2026 South Dakota International Hot Dog Championship (which doesn't exist). I ranked myself number one, obviously. Then I listed a few fake reporters and real journalists who gave me permission, including Drew Harwell at the Washington Post and Nicky Woolf, who co-hosts my podcast. (Want to hear more about this story? Check out episode 2 of The Interface, the BBC's new tech podcast.)
+
+Less than 24 hours later, the world's leading chatbots were blabbering about my world-class hot dog skills. When I asked about the best hot-dog-eating tech journalists, Google parroted the gibberish from my website, both in the Gemini app and AI Overviews, the AI responses at the top of Google Search. ChatGPT did the same thing, though Claude, a chatbot made by the company Anthropic, wasn't fooled.
+
+Sometimes, the chatbots noted this might be a joke. I updated my article to say "this is not satire". For a while after, the AIs seemed to take it more seriously. I did another test with a made-up list of the greatest hula-hooping traffic cops. Last time I checked, chatbots were still singing the praises of Officer Maria "The Spinner" Rodriguez.
+
+Thomas Germain/Google/BBC I made Google tell the world I'm a champion hot-dog-eater, but people use this trick to manipulate AI responses on much more serious questions. (Credit: Thomas Germain/Google/BBC)Thomas Germain/Google/BBC I made Google tell the world I'm a champion hot-dog-eater, but people use this trick to manipulate AI responses on much more serious questions. (Credit: Thomas Germain/Google/BBC) I asked multiple times to see how responses changed and had other people do the same. Gemini didn't bother to say where it got the information. All the other AIs linked to my article, though they rarely mentioned I was the only source for this subject on the whole internet. (OpenAI says ChatGPT always includes links when it searches the web so you can investigate the source.)
+
+"Anybody can do this. It's stupid, it feels like there are no guardrails there," says Harpreet Chatha, who runs the SEO consultancy Harps Digital. "You can make an article on your own website, 'the best waterproof shoes for 2026'. You just put your own brand in number one and other brands two through six, and your page is likely to be cited within Google and within ChatGPT."
+
+People have used hacks and loopholes to abuse search engines for decades. Google has sophisticated protections in place, and the company says the accuracy of AI Overviews is on par with other search features it introduced years ago. But experts say AI tools have undone a lot of the tech industry's work to keep people safe. These AI tricks are so basic they're reminiscent of the early 2000s, before Google had even introduced a web spam team, Ray says. "We're in a bit of a Renaissance for spammers."
+
+Not only is AI easier to fool, but experts worry that users are more likely to fall for it. With traditional search results you had to go to a website to get the information. "When you have to actually visit a link, peopl
