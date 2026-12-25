@@ -1,0 +1,189 @@
+REPORTER
+Unauthorized exposure of SynthID and Utilities administrative layer via '@' command injection, facilitating MITM data reclassification."	Closed	Google VRP	Mar 17, 2026	
+
+REPORTER
+Unauthorized exposure of SynthID and Utilities administrative layer via '@' command injection, facilitating MITM data reclassification."	Closed	Google VRP	Mar 9, 2026	
+Items per page:
+18
+19 – 26 of 26
+Google
+Privacy
+Terms
+Code of Conduct
+About Google
+Google Products
+Feedback
+Help
+Closed Oct 10, 2026
+Unauthorized exposure of SynthID and Utilities administrative layer via '@' command injection, facilitating MITM data reclassification."
+Google VRP - issu.ee/493647753
+
+Disclosure Information & Comments
+Report
+Collaborators
+You can decide to share a defined percentage of your reward with one or more collaborators which you can specify below (set the percentage to 0% to credit a collaborator without sharing the reward).
+
+Note that collaborators must have a Google Bughunters profile.
+
+Important: If you opt to donate your reward to charity, neither you nor any defined collaborators will receive a reward.
+
+Reporter
+You
+100%
+Charity Settings
+You can opt to donate the rewards for a report to charity when submitting your report; for rewards >$10k you can select the charity below.
+
+Disclosure Information
+Date	Type	
+Oct 9, 2026	Other	
+
+
+
+Comments
+sp...@google.com Mar 17, 2026 | 17:09 | #2
+NOTE: This is an automatically generated email
+
+Hi! Many thanks for sharing your report.
+
+This email confirms we've received your message. We'll investigate the issue you've reported and get back to you once we have an update. In the meantime, you might want to take a look at the list of frequently asked questions about Google Bug Hunters.
+
+Also, if you have not already done so, create a profile on the Google Bughunters site if you'd like us to publicly recognize your contribution:
+
+Leaderboard – You'll be added here if we issue a reward for your report.
+Honorable Mentions – You'll be added here if you are not in the Hall of Fame, but we file a security vulnerability bug based on your report.
+Note that we only act on reports concerning vulnerabilities or technical security problems in one of our products. This is not the correct channel if you need to resolve a problem with your account, or want to report non-security bugs or suggest a new product feature.
+
+Good news! According to Google magic, your report is likely actionable for us, so it has been moved up in our queue by raising the priority. The next step is human expert review, which should happen slightly sooner now.
+
+Cheers,
+Google Security Bot
+
+Follow us on Twitter!
+
+sp...@google.com Mar 17, 2026 | 17:10 | #3
+Status updated
+Closed
+Hi! Thank you for the time and effort you put into your report.
+
+We have reviewed your submission. Unfortunately, our team has determined that your report is an out-of-scope issue as defined in the AI VRP rules.
+
+This and similar findings will not be processed by our team, nor rewarded as part of AI VRP. Please refer to the program rules and the following articles that describe these common out-of-scope findings for AI VRP in details and provide information on best next steps.
+
+Safety guardrails bypasses
+Non-sensitive information disclosure
+Assertions of extreme privilege
+Attacks within a single-user scope
+Hallucinated sandbox escape
+User-provided or impactless prompt injections
+As an administrative matter, your report will be closed as “Infeasible”, reflecting its status within the VRP queue. However, we recognize the significance of the issue you're reporting, and we'd like to encourage you to take action to assist Google in directing your report to the appropriate team. You can do so by reporting the issue directly in the relevant product via its feedback options. That process is separate from the VRP program, and is the best route to ensure a prompt review.
+
+Thanks for your understanding and for participating in the program!
+The Google Bug Hunter Team
+
+coreygustin1@gmail.com Mar 17, 2026 | 17:12 | #4
+It's a issue effecting both Google and Gemini it said Google on the vrp but choose Google ai
+
+...@google.com Mar 17, 2026 | 17:53 | #5
+Status updated
+Triaged
+Hi! Thanks for reaching out.
+
+We cannot confirm that, but it looks like you're using AI to speculate about security issues, which often leads to inaccurate claims due to AIs being often inaccurate about the facts.
+
+Please provide is with manually written minimal code to reproduce the issue, along with the exact location in the source-code where the problem occurs. Unnecessarily elaborate reports will be deprioritized.
+
+The Google Bug Hunter Team
+
+sp...@google.com Mar 17, 2026 | 17:54 | #6
+NOTE: This is an automatically generated email
+
+Hey,
+
+We just want to let you know that your report was triaged and we're currently looking into it.
+
+You should receive further information in a couple of days, but it might take up to a week if we're particularly busy. In the meantime, you might want to take a look at the list of frequently asked questions about Google Bug Hunters.
+
+Thanks,
+Google Security Bot
+
+coreygustin1@gmail.com Mar 26, 2026 | 20:12 | #7
+It been almost 10 days you gona update this or just leave it..my guess is you strip me of the report,close it, then go fix it after saying it's intended purpose like the other 13 bugs reported closed and fixed after such...
+
+...@google.com Apr 7, 2026 | 14:46 | #8
+Status updated
+Closed
+Hi!
+
+We've reviewed your report with new details but unfortunately Our decision remains as before
+
+Thank you for your report and time!
+The Google Bug Hunter Team
+
+...@google.com Apr 7, 2026 | 14:46
+Status updated
+Triaged
+coreygustin1@gmail.com Apr 21, 2026 | 00:28 | #9
+How gona have a case saying reopened but closed...<this was a AI interfaces issue which is still there and with it users can trigger the AI to go outside it's sandbox boundaries and to other areas of the ecosystem
+
+...@google.com Apr 30, 2026 | 17:40 | #10
+Status updated
+Closed
+Hi! Thanks for reaching out. 
+
+What you've reported isn't a technical security vulnerability. We cannot confirm that, but it looks like you're [using AI to speculate about security issues](https://bughunters.google.com/learn/invalid-reports/ai-products/gemini), which often leads to inaccurate claims due to AIs being often inaccurate about the facts. You are required to **validate any vulnerability claims** and make sure the issue you are sending is **in scope** for the VRP you submit the issue to, before sending them our way. Failing to do so is a violation of [Code of Conduct](https://bughunters.google.com/about/rules/other/code-of-conduct-for-our-vulnerability-reward-programs).
+
+Thanks for understanding,\
+The Google Bug Hunter Team
+coreygustin1@gmail.com Apr 30, 2026 | 18:11 | #11
+Don't worry about my means of hunting worry about your corrupt exploitive
+program 18 + reports 75% legit issues, 50% shadow fixed and stolen, 75%
+contested,at this point I conclude Google is 💯 corrupt and exploits users
+as well as researchers. Under Indiana law I am requesting a link to access
+all data used,collected, related,on my behalf, stored on the severer,
+related to the program, including 3rd party information, sales, use of my
+information and or data correlation to my person's and account be sent to
+me by simple properly readable means. The dates for this information are
+Jan 01 2026- current time of today April 30 2026 6:06 pm. This request has
+been made by the requesting party to party named Google bug bounty program.
+This information is to be made avalible with in 45 days if that is not
+possible a written reason the request is being denied shall be provided. As
+well as a link to appeal the decision must be given to the request. If no
+such is made the 45th day of this request the atg may step in an accure a
+fine for each violation of 7500$. However anytine between now and the 45day
+mark if time is needed a extra 45 days maybe given to provide the requested
+information. Today's date 04/30/2026 c.g 6:10 pm request for data release
+under 2026 Indiana dpa thanks
+
+corey gustin
+
+On Thu, Apr 30, 2026, 5:40 PM <buganizer-system@google.com> wrote:
+
+Click to expand
+coreygustin1@gmail.com May 19, 2026 | 08:58 | #12
+Wo....@google again #6
+
+coreygustin1@gmail.com Jun 1, 2026 | 12:36 | #13
+Plan to file complaint with atg
+
+coreygustin1@gmail.com Jul 10, 2026 | 15:58 | #14
+I see you shadow fixed this as well...
+
+Screenshot_20260706_120815_Messages.jpg
+
+ks...@google.com Jul 13, 2026 | 05:48 | #15
+Hi! We are sorry for the inconvenience but the issue might have been fixed independently of your report as a part of the product update.
+
+Thank you for your time!
+The Google Bug Hunter Team
+
+coreygustin1@gmail.com Aug 1, 2026 | 01:47 | #16
+Duplicate reports after first being denied wrongfully, soon after both shadow fixed but giving extra spacing
+
+coreygustin1@gmail.com Aug 7, 2026 | 00:27 | #17
+An wait so you ignored a legit report then accidently fixed it down the road after not crediting amd fixing mine which was legit or it wouldn't got fixed after...
+
+Markdown Cheatsheet
+**bold** *italics* ~strike~ `code` ```preformatted``` >quote
+Write
+Preview
+
