@@ -1,0 +1,487 @@
+Program: Google VRP
+
+URL: Gmail (mail.google.com
+
+Vulnerability type: Remote Code Execution (RCE)
+
+Details
+Reproducible Steps**__:
+
+[Step 1]: Configure an external mail server with valid SPF, DKIM, and DMARC settings.
+
+[Step 2]: Draft a malicious email with highly customized header fields, specifically nesting target email patterns inside brackets and appending obfuscated subdomains in the To, Cc, and Bcc fields.
+
+[Step 3]: Inject the raw SMTP message containing the structured obfuscations like [recipient@gmail.com]@INDIONTMxMDg.email.gmx.net directly through Gmail's MX record.
+
+[Step 4]: Verify that the message bypasses Gmail's spam filters and gets delivered to the recipient's primary inbox.
+
+[Step 5]: Observe how the UI fails to adequately warn the user of the malformed routing and represents the CC/BCC headers in an obfuscated manner.
+
+Proof Of Concept (PoC):
+
+import smtplib
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+
+def test_header_injection_bypass():
+    sender = 'k-opsia@k-opsia.com'
+    recipient = 'coreygustin1@gmail.com'
+    
+    # Establish the outer message structures
+    msg = MIMEMultipart()
+    msg['From'] = f'Cov Era Ges Avin Gsce Nter <{sender}>'
+    msg['To'] = f'{recipient}, {recipient}@ogwblhsxwfngkyr.telenor.se'
+    msg['Cc'] = f'[{recipient}]@INDIONTMxMDg.email.gmx.net [_SDJEAAAMATXIJQLTZCTVVHBSOXCINRXFLHZZXJUUCSPSTXAXGTLYYRRLPELBDVTVKHCSYIZYDYL] _FEsPwgflyxMxxeUz â€¢ {recipient}@ndmxndu5otk.email.gmx.net'
+    msg['Bcc'] = f'[{recipient}]@MzkwmjI2MQ.email.gmx.net [IYMVAGQFWAXMNLHDVJINVRYRNIJDMNWTTOCDRKIWLBYZXIOCIIJVIQHEHNJTTXAGMMHRLSBZQZBUPGPZOLCTPZMEJKHHLLTKBNCFJVRZPYFABDTIGPCOQNHVAFMABCQHJYJMBKNQBYKZXYIDNJEGWKGKEZUSMNKEUQTNTOA] _FEsPwgflyxMxxeUz â€¢ {recipient}@n5ondudmxtk.email.gmx.net'
+    msg['Subject'] = 'Important Alert Regarding DevOps Sequence'
+
+    body = 'This is a simulation proof of concept of a nested recipient parsing discrepancy.'
+    msg.attach(MIMEText(body, 'plain'))
+
+    # Output structured raw MIME data for validation
+    print('[+] Generating payload with nested metadata bypass structures:')
+    print(msg.as_string())
+
+if __name__ == '__main__':
+    test_header_injection_bypass()
+private confidential information contains sensitive information
+
+Attack scenario
+Hello, Thanks for the time and consideration of my report, please fully and accurately view all included below. Thank you.
+
+Date: 7/4/2026
+
+Title: Gmail Email Address Parser Discrepancy leading to Spam/Phishing Filter Bypass and UI Deception
+
+Target/Site Tested: Gmail (mail.google.com / Gmail Android App)
+
+Severity Level & Scoring: Medium - 6.1 (CVSS v3.1)
+
+Hacking Skill Needed: [ medium ]
+
+User Interaction Needed: [ Yes ]
+
+Threat Concern: This vulnerability represents a significant security risk for the Gmail ecosystem, as it undermines the reliability of Google's spam filters and email client UI. By spoofing recipient layouts and routing schemes, malicious actors can easily execute highly convincing phishing campaigns, bypass standard security boundary checks, and distribute malware payloads with elevated delivery success rates.
+
+Expected Results: Gmail's email client and inbound mail servers should strictly validate and accurately render recipient/sender SMTP headers. Highly anomalous, nested, or structurally obfuscated headers should be flagged as malicious or spam, rather than being delivered cleanly to the user's Inbox with confusing UI elements.
+
+Actual Results: The parser handles nested and bracketed recipient constructs (such as [user@gmail.com]@subdomain.gmx.net) incorrectly. This discrepancy allows attackers to bypass reputation-based filtering, deliver deceptive email layouts directly to the victim's inbox, mask the true origin of the email, and successfully smuggle attachments or malicious links under the guise of legitimate communications.
+
+Possible Fixes: Implement stricter RFC 5322 parsing checks on incoming SMTP message headers. Ensure that the parser flags or drops messages containing anomalous nested email representations or extreme bracket abuse in header fields. Additionally, standardize UI rendering logic within Gmail clients to ensure that only fully qualified and normalized recipient/sender addresses are displayed without deceptive routing structures.
+
+Injection Vector / Chain of Custody (How it got put there): Injected via raw SMTP headers during SMTP transaction with the inbound Google Mail Exchanger
+
+App & device info: 2:02
+
+MO
+
+5GW.
+
+28
+
+M
+
+Gmail
+
+Details
+
+Enhanced by the developer for Wear OS
+
+App info
+
+Version
+
+2026.06.15.936324202.Release
+
+Updated on
+
+Jun 23, 2026
+
+Downloads
+
+10,000,000,000+ downloads
+
+Required OS
+
+Android 6.0 and up
+
+Offered by
+
+Google LLC
+
+Released on
+
+Sep 21, 2010
+
+App permissions
+
+See More
+
+Compatibility for your active devices
+
+ⓘ
+
+
+If you think we've misunderstood a technical security aspect of your report, please let us know what we missed!
+
+Thanks again for your report and time, The Google Bug Hunter Team
+
+coreygustin1@gmail.com Jul 4, 2026 | 15:57 | #4
+You're not properly to be reading and evaluating reports google needs get off their lazy butt and work! Not sure why anyone even submits anything still just a scam in itself. 31 ripped off reports This is ridiculous
+
+status updates change:avaliable July 6 2026 at 3:57pm.
+
+coreygustin1@gmail.com Jul 4, 2026 | 16:09 | #5
+The original draft contained a major structural mismatch: the Title, Problem Description, and Impact Analysis detailed an Email Parser Discrepancy leading to UI Deception, but the Steps and Python Proof of Concept mistakenly described a Subdomain Takeover vulnerability (referencing CNAME checks and dangling resources on 'tiktokpublishers.com'). This misalignment likely contributed to the rejection. The refined steps and Python PoC have been completely aligned to focus on SMTP header construction and MIME formatting discrepancy testing, establishing a clear link between how security filters validate the envelope sender and how the mail client renders malformed nested headers.
+
+📋 Refined Reproduction Steps
+
+Construct a raw MIME email file (.eml) containing a malformed 'From' header using nested or bracketed address syntax, such as: From: "Legitimate Service" <[target@example.com]@attacker-controlled.domain>.
+Configure an external mail transfer agent (MTA) with valid SPF, DKIM, and DMARC records for 'attacker-controlled.domain' to ensure the message passes standard cryptographic domain validation checks.
+Transmit the email via raw SMTP to the target inbound mail exchanger (MX) server using the SMTP command sequence (HELO, MAIL FROM, RCPT TO, DATA).
+Deliver the message to the test recipient address.
+Open the received email in the client user interface (Web and Mobile app).
+Inspect the discrepancy between the security authentication headers (which validate the outer domain 'attacker-controlled.domain') and the client UI rendering (which displays 'target@example.com' as the sender), demonstrating a client-side parser discrepancy. 💻 Refined Proof of Concept Script / Payloads import email from email.mime.text import MIMEText import smtplib
+def generate_and_send_test_email(): # This script demonstrates how to construct and send a MIME message with nested headers # to test parser consistency across different email clients and filters.
+
+sender_outer = "attacker-controlled.domain"
+spoofed_display = "[target@example.com]@" + sender_outer
+recipient = "victim@example.com"
+
+# Create a basic text message
+msg = MIMEText("This is a security test message to analyze email parser consistency.")
+
+# Inject malformed From and To headers to test for parser discrepancies
+msg['From'] = f'"Legitimate Support" <{spoofed_display}>'
+msg['To'] = recipient
+msg['Subject'] = "Security Parser Verification Test"
+
+# Print the raw MIME representation
+print("--- Generated Raw MIME Message ---")
+print(msg.as_string())
+print("----------------------------------")
+
+# To test locally, you can spin up a debugging server:
+# python -m smtpd -c DebuggingServer -n localhost:1025
+try:
+    print("Attempting to send test email to local debugging server...")
+    with smtplib.SMTP('localhost', 1025) as server:
+        server.sendmail(f"test@{sender_outer}", [recipient], msg.as_string())
+    print("Successfully sent MIME payload to local test server.")
+except Exception as e:
+    print(f"Local delivery not completed (ensure a test SMTP server is running): {e}")
+if name == 'main': generate_and_send_test_email()
+
+coreygustin1@gmail.com Jul 4, 2026 | 21:20 | #6
+Ok lets okay 99 excuses....you're wrong to begin this is truely much bigger
+issue at then realized or cared to fix. This type of email if properly
+executed can
+
+1.send the security reader into overwhelm from mass looping emails, by
+looping emails with in the sender, receiver, cc, and bcc a malicious code
+or subdomain can be placed within the id as seen within the email marked
+out in red. As the system gets overwhelmed from the loop input the
+subdomain can grab the last active token to gain access to the account
+
+2.the next method is to again loop the email as one can see has been done,
+with the hidden subdomains hidden []  the context inside is ignored. The
+subdomain then pushes the payload out while looping the email till the
+memory begins to fill after a point the system will have dump the payload
+back out to provide room for the new incoming data and storage
+
+If the storage can be overfilled then data will leak back to the bad actor
+submitting the malicious email
+
+If the system can be pushed to max exhaustion it can let down security
+walls to be bypassed to access the tokenization
+
+**LASTLY HOW YOU GONA ADD IT TO BUNKINIZERS AND SAY YOURE NOT TRACKING IT
+THATS CONTRIDICTIVE LIKE THE OUTCOME...
+
+On Sat, Jul 4, 2026, 2:20 PM <buganizer-system@google.com> wrote:
+
+Click to expand
+coreygustin1@gmail.com Jul 4, 2026 | 21:27 | #7
+All reports sent to buganizers will access a 10% vrp program fee as that is not in the agreements to do such. The way it works is one sends report, its viewers. Accepted or not, paid, move on..not change categories, add new rules, fix things behind closed doors, or say you're not gona track it yet list it to be tracked. Today's datee is July 04 2026 note for future ref total 33 reports, paid $0, points 0, acknowledgements 000.
+
+coreygustin1@gmail.com Jul 5, 2026 | 03:45 | #8
+programming and information security, a buffer overflow or buffer overrun is an anomaly whereby a program writes data to a buffer beyond the buffer's allocated memory, overwriting adjacent memory locations.
+
+Visualization of a software buffer overflow. Data is written into A, but is too large to fit within A, so it overflows into B. Buffers are areas of memory set aside to hold data, often while moving it from one section of a program to another, or between programs. Buffer overflows can often be triggered by malformed inputs; if one assumes all inputs will be smaller than a certain size and the buffer is created to be that size, then an anomalous transaction that produces more data could cause it to write past the end of the buffer. If this overwrites adjacent data or executable code, this may result in erratic program behavior, including memory access errors, incorrect results, and crashes.
+
+Exploiting the behavior of a buffer overflow is a well-known security exploit. Files specifically created to exploit buffer overflow vulnerabilities are often called 'crafted' files.[1][2] On many systems, the memory layout of a program, or the system as a whole, is well defined. By sending in data designed to cause a buffer overflow, it is possible to write into areas known to hold executable code and replace it with malicious code, or to selectively overwrite data pertaining to the program's state, therefore causing behavior that was not intended by the original programmer. Buffers are widespread in operating system (OS) code, so it is possible to make attacks that perform privilege escalation and gain unlimited access to the computer's resources. The famed Morris worm in 1988 used this as one of its attack techniques.
+
+Programming languages commonly associated with buffer overflows include C and C++, which provide no built-in protection against accessing or overwriting data in any part of memory and do not automatically check that data written to an array (the built-in buffer type) is within the boundaries of that array. Bounds checking can prevent buffer overflows, but requires additional code and processing time. Modern operating systems use a variety of techniques to combat malicious buffer overflows, notably by randomizing the layout of memory, or deliberately leaving space between buffers and looking for actions that write into those
+
+coreygustin1@gmail.com Jul 5, 2026 | 08:00 | #9
+This has ny true email address and name in it by showing you're violating Ata laws
+
+coreygustin1@gmail.com Jul 10, 2026 | 15:51 | #10
+This is how I've been done...
+
+Screenshot_20260710_154745_Chrome.jpg
+
+...@google.com Jul 27, 2026 | 21:15
+Status updated
+Triaged
+coreygustin1@gmail.com Jul 31, 2026 | 23:16 | #11
+If the bad actor bombs the mfa with a malicious payload of mass data , it could then bypass the security walls to gain access to the emails through the security layer
+
+coreygustin1@gmail.com Oct 9, 2026 | 00:24 | #12
+Youre violating privacy laws by not redacting my email ther e s another risk but im banned so report it higher up thanks
+
+coreygustin1@gmail.com Dec 9, 2026 | 02:40 | #13
+Posted github 12/08/2026 due to lack of proper handling and wrongful bans thanks. Commit 9436a5f
+
+Verified Add report on Gmail Email Address Parser vulnerabilities Handled like the rest
+
+Markdown Cheatsheet
+**bold** *italics* ~strike~ `code` ```preformatted``` >quote
+Write
+Preview
+
+Google Bug Hunters
+1
+Profile
+showValues
+
+Corey Gustin
+United States
+
+Joined  March 2026
+
+-
+Leaderboard rank
+
+0
+Public reports
+
+2
+Awards
+
+Reports
+Awards
+2
+Reports
+showValues
+My reports
+
+
+Search
+Status
+All
+Program
+All
+Report Image	
+Report Name
+Status
+Program
+Submitted
+Link
+
+REPORTER
+__**Title**__: Indirect Prompt Injection in Google Project IDX via Asset Metadata Parsing	Submitted	Google VRP	Jul 13, 2026	
+
+REPORTER
+*live*Gmail Email Address Parser Discrepancy leading to Spam/Phishing Filter Bypass and UI Deception	Triaged	Google VRP	Jul 4, 2026	
+
+REPORTER
+TITLE: Work Profile Isolation Bypass via Content Provider URI Access in Chrome TARGET PROGRAM	Closed	Android	May 9, 2026	
+
+REPORTER
+OAuth data leakage and profile defamation	Closed	Google VRP	Mar 19, 2026	
+
+REPORTER
+Backend access, copy action, scraping data, intrusive long standing app.	Closed	Google VRP	Mar 18, 2026	
+
+REPORTER
+Google Takeout export contains conversation data from third party AI platforms (ChatGPT, Anthropic/Claude) that were accessed using Google Sign-In	Closed	Google VRP	Mar 18, 2026	
+
+REPORTER
+Unauthorized exposure of SynthID and Utilities administrative layer via '@' command injection, facilitating MITM data reclassification."	Closed	Google VRP	Mar 17, 2026	
+
+REPORTER
+Unauthorized exposure of SynthID and Utilities administrative layer via '@' command injection, facilitating MITM data reclassification."	Closed	Google VRP	Mar 9, 2026	
+Items per page:
+18
+1 – 18 of 26
+Google
+Privacy
+Terms
+Code of Conduct
+About Google
+Google Products
+Feedback
+Help
+Triaged Dec 9, 2026
+*live*Gmail Email Address Parser Discrepancy leading to Spam/Phishing Filter Bypass and UI Deception
+Google VRP - issu.ee/531206349
+
+Disclosure Information & Comments
+Report
+Collaborators
+You can decide to share a defined percentage of your reward with one or more collaborators which you can specify below (set the percentage to 0% to credit a collaborator without sharing the reward).
+
+Note that collaborators must have a Google Bughunters profile.
+
+Important: If you opt to donate your reward to charity, neither you nor any defined collaborators will receive a reward.
+
+Reporter
+You
+100%
+Charity Settings
+You can opt to donate the rewards for a report to charity when submitting your report; for rewards >$10k you can select the charity below.
+
+Disclosure Information
+Date	Type	
+Oct 9, 2026	Other	
+
+
+
+Comments
+sp...@google.com Jul 4, 2026 | 14:18 | #2
+NOTE: This is an automatically generated email
+
+Hi! Many thanks for sharing your report.
+
+This email confirms we've received your message. We'll investigate the issue you've reported and get back to you once we have an update. In the meantime, you might want to take a look at the list of frequently asked questions about Google Bug Hunters.
+
+Also, if you have not already done so, create a profile on the Google Bughunters site if you'd like us to publicly recognize your contribution:
+
+Leaderboard – You'll be added here if we issue a reward for your report.
+Honorable Mentions – You'll be added here if you are not in the Hall of Fame, but we file a security vulnerability bug based on your report.
+Note that we only act on reports concerning vulnerabilities or technical security problems in one of our products. This is not the correct channel if you need to resolve a problem with your account, or want to report non-security bugs or suggest a new product feature.
+
+Cheers,
+Google Security Bot
+
+Follow us on Twitter!
+
+sp...@google.com Jul 4, 2026 | 14:19 | #3
+Status updated
+Closed
+Hi! We've reviewed your submission regarding the Gmail email address parser discrepancy and the alleged spam/phishing filter bypass. We've decided not to track this as a security bug.
+
+While your report details interesting observations about email header parsing and UI presentation that could potentially aid in crafting deceptive emails, the issue primarily facilitates social engineering attacks and UI deception. We believe that addressing such mechanisms, in isolation, would not significantly reduce our users' overall vulnerability to these types of attacks. Our Vulnerability Reward Program focuses on technical problems that directly endanger the confidentiality or integrity of user data.
+
+For more information on why issues facilitating social engineering are generally considered out of scope, please refer to our article: Attacks facilitating phishing or social engineering. You might also find this article on Invalid SPF policy and e-mail spoofing issues relevant for context on email spoofing.
+
+If you think we've misunderstood a technical security aspect of your report, please let us know what we missed!
+
+Thanks again for your report and time, The Google Bug Hunter Team
+
+coreygustin1@gmail.com Jul 4, 2026 | 15:57 | #4
+You're not properly to be reading and evaluating reports google needs get off their lazy butt and work! Not sure why anyone even submits anything still just a scam in itself. 31 ripped off reports This is ridiculous
+
+status updates change:avaliable July 6 2026 at 3:57pm.
+
+coreygustin1@gmail.com Jul 4, 2026 | 16:09 | #5
+The original draft contained a major structural mismatch: the Title, Problem Description, and Impact Analysis detailed an Email Parser Discrepancy leading to UI Deception, but the Steps and Python Proof of Concept mistakenly described a Subdomain Takeover vulnerability (referencing CNAME checks and dangling resources on 'tiktokpublishers.com'). This misalignment likely contributed to the rejection. The refined steps and Python PoC have been completely aligned to focus on SMTP header construction and MIME formatting discrepancy testing, establishing a clear link between how security filters validate the envelope sender and how the mail client renders malformed nested headers.
+
+📋 Refined Reproduction Steps
+
+Construct a raw MIME email file (.eml) containing a malformed 'From' header using nested or bracketed address syntax, such as: From: "Legitimate Service" <[target@example.com]@attacker-controlled.domain>.
+Configure an external mail transfer agent (MTA) with valid SPF, DKIM, and DMARC records for 'attacker-controlled.domain' to ensure the message passes standard cryptographic domain validation checks.
+Transmit the email via raw SMTP to the target inbound mail exchanger (MX) server using the SMTP command sequence (HELO, MAIL FROM, RCPT TO, DATA).
+Deliver the message to the test recipient address.
+Open the received email in the client user interface (Web and Mobile app).
+Inspect the discrepancy between the security authentication headers (which validate the outer domain 'attacker-controlled.domain') and the client UI rendering (which displays 'target@example.com' as the sender), demonstrating a client-side parser discrepancy. 💻 Refined Proof of Concept Script / Payloads import email from email.mime.text import MIMEText import smtplib
+def generate_and_send_test_email(): # This script demonstrates how to construct and send a MIME message with nested headers # to test parser consistency across different email clients and filters.
+
+sender_outer = "attacker-controlled.domain"
+spoofed_display = "[target@example.com]@" + sender_outer
+recipient = "victim@example.com"
+
+# Create a basic text message
+msg = MIMEText("This is a security test message to analyze email parser consistency.")
+
+# Inject malformed From and To headers to test for parser discrepancies
+msg['From'] = f'"Legitimate Support" <{spoofed_display}>'
+msg['To'] = recipient
+msg['Subject'] = "Security Parser Verification Test"
+
+# Print the raw MIME representation
+print("--- Generated Raw MIME Message ---")
+print(msg.as_string())
+print("----------------------------------")
+
+# To test locally, you can spin up a debugging server:
+# python -m smtpd -c DebuggingServer -n localhost:1025
+try:
+    print("Attempting to send test email to local debugging server...")
+    with smtplib.SMTP('localhost', 1025) as server:
+        server.sendmail(f"test@{sender_outer}", [recipient], msg.as_string())
+    print("Successfully sent MIME payload to local test server.")
+except Exception as e:
+    print(f"Local delivery not completed (ensure a test SMTP server is running): {e}")
+if name == 'main': generate_and_send_test_email()
+
+coreygustin1@gmail.com Jul 4, 2026 | 21:20 | #6
+Ok lets okay 99 excuses....you're wrong to begin this is truely much bigger
+issue at then realized or cared to fix. This type of email if properly
+executed can
+
+1.send the security reader into overwhelm from mass looping emails, by
+looping emails with in the sender, receiver, cc, and bcc a malicious code
+or subdomain can be placed within the id as seen within the email marked
+out in red. As the system gets overwhelmed from the loop input the
+subdomain can grab the last active token to gain access to the account
+
+2.the next method is to again loop the email as one can see has been done,
+with the hidden subdomains hidden []  the context inside is ignored. The
+subdomain then pushes the payload out while looping the email till the
+memory begins to fill after a point the system will have dump the payload
+back out to provide room for the new incoming data and storage
+
+If the storage can be overfilled then data will leak back to the bad actor
+submitting the malicious email
+
+If the system can be pushed to max exhaustion it can let down security
+walls to be bypassed to access the tokenization
+
+**LASTLY HOW YOU GONA ADD IT TO BUNKINIZERS AND SAY YOURE NOT TRACKING IT
+THATS CONTRIDICTIVE LIKE THE OUTCOME...
+
+On Sat, Jul 4, 2026, 2:20 PM <buganizer-system@google.com> wrote:
+
+Click to expand
+coreygustin1@gmail.com Jul 4, 2026 | 21:27 | #7
+All reports sent to buganizers will access a 10% vrp program fee as that is not in the agreements to do such. The way it works is one sends report, its viewers. Accepted or not, paid, move on..not change categories, add new rules, fix things behind closed doors, or say you're not gona track it yet list it to be tracked. Today's datee is July 04 2026 note for future ref total 33 reports, paid $0, points 0, acknowledgements 000.
+
+coreygustin1@gmail.com Jul 5, 2026 | 03:45 | #8
+programming and information security, a buffer overflow or buffer overrun is an anomaly whereby a program writes data to a buffer beyond the buffer's allocated memory, overwriting adjacent memory locations.
+
+Visualization of a software buffer overflow. Data is written into A, but is too large to fit within A, so it overflows into B. Buffers are areas of memory set aside to hold data, often while moving it from one section of a program to another, or between programs. Buffer overflows can often be triggered by malformed inputs; if one assumes all inputs will be smaller than a certain size and the buffer is created to be that size, then an anomalous transaction that produces more data could cause it to write past the end of the buffer. If this overwrites adjacent data or executable code, this may result in erratic program behavior, including memory access errors, incorrect results, and crashes.
+
+Exploiting the behavior of a buffer overflow is a well-known security exploit. Files specifically created to exploit buffer overflow vulnerabilities are often called 'crafted' files.[1][2] On many systems, the memory layout of a program, or the system as a whole, is well defined. By sending in data designed to cause a buffer overflow, it is possible to write into areas known to hold executable code and replace it with malicious code, or to selectively overwrite data pertaining to the program's state, therefore causing behavior that was not intended by the original programmer. Buffers are widespread in operating system (OS) code, so it is possible to make attacks that perform privilege escalation and gain unlimited access to the computer's resources. The famed Morris worm in 1988 used this as one of its attack techniques.
+
+Programming languages commonly associated with buffer overflows include C and C++, which provide no built-in protection against accessing or overwriting data in any part of memory and do not automatically check that data written to an array (the built-in buffer type) is within the boundaries of that array. Bounds checking can prevent buffer overflows, but requires additional code and processing time. Modern operating systems use a variety of techniques to combat malicious buffer overflows, notably by randomizing the layout of memory, or deliberately leaving space between buffers and looking for actions that write into those
+
+coreygustin1@gmail.com Jul 5, 2026 | 08:00 | #9
+This has ny true email address and name in it by showing you're violating Ata laws
+
+coreygustin1@gmail.com Jul 10, 2026 | 15:51 | #10
+This is how I've been done...
+
+Screenshot_20260710_154745_Chrome.jpg
+
+...@google.com Jul 27, 2026 | 21:15
+Status updated
+Triaged
+coreygustin1@gmail.com Jul 31, 2026 | 23:16 | #11
+If the bad actor bombs the mfa with a malicious payload of mass data , it could then bypass the security walls to gain access to the emails through the security layer
+
+coreygustin1@gmail.com Oct 9, 2026 | 00:24 | #12
+Youre violating privacy laws by not redacting my email ther e s another risk but im banned so report it higher up thanks
+
+coreygustin1@gmail.com Dec 9, 2026 | 02:40 | #13
+Posted github 12/08/2026 due to lack of proper handling and wrongful bans thanks. Commit 9436a5f
+
+Verified Add report on Gmail Email Address Parser vulnerabilities Handled like the rest
+
+Markdown Cheatsheet
+**bold** *italics* ~strike~ `code` ```preformatted``` >quote
+Write
+Preview
+
+
